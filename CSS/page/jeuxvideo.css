@@ -1,0 +1,37 @@
+:root {
+    --ecart-bord: 20px;
+}
+
+.disposition {
+    margin-top: 100px;
+    margin-bottom: 10px;
+    display: flex;
+    padding: var(--ecart-bord);
+    justify-content: center;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%; /* Le tableau occupe toute la largeur du conteneur */
+    max-width: 100%; /* Aucun maximum de largeur, il s'adapte au conteneur */
+    border-style: solid;
+}
+
+table img {
+    width: 100%;    /* Les images dans le tableau occuperont toute la largeur de la cellule */
+    height: auto;
+    display: block;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border-style: solid;
+}
+
+td img {
+    min-width: 350px; /* Limite la largeur des images dans les cellules */
+    height: auto;
+    object-fit: contain;
+}
+

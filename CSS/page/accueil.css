@@ -1,0 +1,41 @@
+:root{
+    --ecart-bord : 20px;
+    --ecart-central : 50px;
+}
+
+#placement_logo_40k{
+    display: flex;
+    justify-content: center;
+}
+
+
+#logo_40k {
+    margin-top: 110px;
+    max-width: 100%;               /* Empêche l'image de dépasser la largeur de la fenêtre */
+    width: 50%;                    /* Largeur ajustée proportionnellement */
+    object-fit: contain;           /* Assure que l'image garde ses proportions sans déformation */
+}
+
+.disposition {
+    display: flex;
+    gap: var(--ecart-central);          /*écart entre les 2 zones*/
+    padding: var(--ecart-bord);
+    justify-content: center;
+}
+
+
+@media (max-width: 768px) {
+    .disposition {
+        flex-direction: column;         /* Change la disposition en colonne */
+        gap: 20px;                      /* Réduit l'espace entre les zones */
+    }
+
+    .main, .aside {
+        width: 100% - var(--ecart-bord);/* Les deux zones prennent toute la largeur */
+        padding: 50px;
+    }
+}
+
+ul {
+    padding-left: 5%; /* Ajuste l'espacement */
+}

@@ -1,0 +1,129 @@
+:root {
+    --hauteur-menu: 100px;                /* Hauteur du menu */
+    --vert        : #32ec21;
+}
+
+nav {
+    position: fixed;                      /* Fixe le menu en haut de la page */
+    top: 0;                               /* Positionne le menu en haut */
+    font-size: 18px;                      /* Taille de la police dans le menu */
+    text-align: left;                     /* Aligne le texte à gauche */
+    box-shadow: 0px 0px 20px 15px black;/* Ombre portée autour du menu */
+    background-color: black;            /* Fond du menu */
+    width: 100%;                          /* Largeur du menu qui occupe toute la largeur de la page */
+    line-height: var(--hauteur-menu);     /* Hauteur du menu définie par la variable */
+    margin: 0;                            /* Retrait des marges par défaut autour du menu */
+}
+
+nav > ul {
+    list-style-type: none;                /* Retire les puces */
+    display: flex;                        /* Utilisation de Flexbox pour le menu horizontal */
+    margin: 0;                            /* Retrait des marges par défaut sur la liste */
+    padding: 0;                           /* Retirer le padding pour ne pas avoir d'espace superflu */
+    margin-left: 100px;                   /* Applique une marge gauche de 100px pour décaler le menu à gauche */
+    justify-content: space-evenly;        /* Distribution égale de l'espace entre les éléments du menu */
+}
+
+nav > ul > li {
+    position: relative;                   /* Positionnement des éléments de la liste */
+    width: auto;                          /* Ne pas faire en sorte que l'élément prenne toute la largeur */
+}
+
+nav > ul > li > a {
+    text-decoration: none;                /* Retirer le soulignage des liens */
+    color: white;                       /* Couleur de base des liens (blanc) */
+    padding: 10px 20px;                   /* Ajouter du padding autour du texte pour augmenter la zone cliquable */
+    display: inline-block;                /* Afficher les liens sous forme de blocs, mais limiter la largeur à celle du texte */
+    text-align: center;                   /* Centrer le texte dans le lien */
+    line-height: normal;                  /* Limiter la hauteur du lien à celle du texte */
+}
+
+nav > ul > li > a:hover {
+    color: var(--vert);                   /* Couleur verte au survol */
+}
+
+.menu_deroulant > a:after{
+    content: '❯';
+    font-size: 15px;
+    margin-left: 7px;
+    display: inline-block;
+}
+
+.menu_deroulant:hover > a:after{
+    animation: rotationFleche 0.2s linear forwards;
+}
+
+@keyframes rotationFleche {
+    0% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(45deg);
+    }
+    100%{
+        transform: rotate(90deg);
+    }
+}
+
+.sous_menu {
+    position: absolute;                    /* Place le sous-menu en position absolue */
+    top: 100%;                             /* Positionne le sous-menu juste en dessous de l'élément parent */
+    left: 0;                               /* Aligne le sous-menu avec le bord gauche de son parent */
+    width: 100%;                           /* Adapte la largeur du sous-menu à celle de l'élément parent */
+    text-align: left;                      /* Aligne le texte à gauche */
+    overflow: hidden;                      /* Cache le contenu qui dépasse les dimensions du sous-menu */
+    max-height: 0;                         /* Rétracte le sous-menu par défaut */
+    border-radius: 2px;                    /* Coins arrondis */
+    background-color: black;               /* Fond noir */
+    transition: max-height 0.5s ease;      /* Transition fluide pour la hauteur */
+    z-index: 10;                           /* Met le sous-menu au premier plan */
+}
+
+.menu_deroulant:hover > .sous_menu {
+    max-height: 300px;                     /* Hauteur visible du sous-menu lors du survol */
+    box-shadow: 0px 3px 3px 1px black; /* Ombre autour du sous-menu */
+    border-top: 3px solid var(--vert);     /* Bordure supérieure verte */
+}
+
+@keyframes apparitionSousMenu {
+    0% {
+        box-shadow: 0px 3px 3px 1px black;
+        border-top: 3px solid var(--vert);
+    }
+    30% {
+        box-shadow: 0px 3px 3px 1px black;
+    }
+    100% {
+        max-height: 50em;
+        border-top: 3px solid var(--vert);
+        box-shadow: 0px 3px 3px 1px black;
+    }
+}
+
+.sous_menu > li {
+    height: 50px;                          /* Fixe la hauteur de chaque élément du sous-menu */
+    display: flex;                         /* Utilise Flexbox pour centrer les liens verticalement */
+    align-items: center;                   /* Aligne le contenu verticalement */
+    justify-content: left;                 /* Aligne le texte à gauche */
+    padding: 0 10px;                       /* Ajoute un peu de marge intérieure à gauche et à droite */
+}
+
+.sous_menu > li > a {
+    text-decoration: none;                 /* Supprime le soulignage des liens */
+    color: white;                          /* Couleur de base des liens */
+    width: 100%;                           /* Les liens occupent toute la largeur de l'élément */
+}
+
+.sous_menu > li:hover > a {
+    color: var(--vert);                    /* Change la couleur des liens au survol */
+}
+
+.logo_menu {
+    position: fixed;               /* Fixe l'image en haut de la page */
+    top: 0;                        /* Positionne l'image en haut */         
+    z-index: 10;                   /*permet de le mettre au preimer plan*/
+    margin: 15px 15px;
+    height: 75px;                  /* Hauteur ajustée proportionnellement */
+    width: 75px;                   /* Largeur fixe (modifiez selon vos besoins) */
+    object-fit: contain;           /* Assure que l'image garde ses proportions sans déformation */
+}

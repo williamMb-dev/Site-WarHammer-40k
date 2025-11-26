@@ -1,0 +1,55 @@
+:root{
+    --ecart-bord : 20px;
+}
+
+.disposition {
+    margin-top: 100px;
+    margin-bottom: 10px;
+    display: flex;
+    padding: var(--ecart-bord);
+    justify-content: center;
+}
+
+.img_fact_logo{
+    margin: auto;
+    width: 200px; /* Taille fixe */
+    height: 200px; /* Taille fixe */
+    object-fit: contain; 
+}
+
+.main_img_fact {
+    display: flex; /* Utilise flexbox pour aligner les éléments */
+    flex-wrap: wrap; /* Permet aux éléments de passer à la ligne si nécessaire */
+    justify-content: space-around; /* Espace égal entre les éléments */
+    gap: 20px; /* Ajoute un espace entre les éléments */
+    width: 100%;
+    padding: var(--ecart-bord);
+    box-sizing: border-box; /* S'assure que le padding ne fait pas déborder */
+}
+
+.fact-item {
+    display: flex;
+    flex-direction: column; /* Empile l'image et le titre verticalement */
+    align-items: center; /* Centre l'image et le titre horizontalement */
+    width: 100%;
+    max-width: 250px; /* Limite la largeur maximale de chaque élément */
+    text-align: center; /* Centre le texte sous l'image */
+    margin-bottom: 20px;
+    box-sizing: border-box; /* Inclut le padding dans la largeur */
+}
+
+.fact-item img {
+    width: 100%; /* L'image prendra toute la largeur du conteneur */
+    height: 200px; /* Hauteur fixe pour toutes les images */
+    object-fit: cover; /* L'image couvre entièrement le conteneur sans déformation */
+    overflow: hidden; /* Masque toute image qui déborde */
+    border-radius: 8px; /* Pour ajouter un bord arrondi aux images si souhaité */
+    box-sizing: border-box; /* Assure que le padding ne fait pas déborder l'image */
+}
+
+.fact-item h3 {
+    font-size: 18px;
+    margin-top: 10px; /* Un petit espace entre l'image et le texte */
+    color: white;
+    text-align: center;
+}

@@ -1,0 +1,5 @@
+.vd_SpaceMarine {
+    width: 100%;         /* La vidéo occupe toute la largeur du conteneur */
+    height: auto;        /* Laisse la hauteur ajuster proportionnellement à la largeur */
+    border-radius: 15px; /* Coins arrondis pour la vidéo */
+}

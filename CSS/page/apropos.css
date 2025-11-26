@@ -1,0 +1,22 @@
+.main_apropos{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.img_apropos{
+    width: 40%;
+    margin: 5%;
+}
+
+.disposition {
+    margin-top: 100px;
+    display: flex;
+    padding: var(--ecart-bord);
+    justify-content: center;
+}
+
+.main_apropos p {
+    padding: 0% 50px;
+}
